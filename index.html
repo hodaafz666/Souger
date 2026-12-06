@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1b1817" />
+  <meta name="description" content="منوی آنلاین ساندویچ و برگر سوگر" />
+  <title>سوگر | سفارش آنلاین</title>
+  <script defer src="https://tapi.bale.ai/miniapp.js?3"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="desktop-hint" aria-hidden="true">
+    <div class="desktop-phone">
+      <span class="hint-mark">S</span>
+      <strong>سوگر برای موبایل طراحی شده است</strong>
+      <span>برای مشاهده، صفحه را در اندازه موبایل یا داخل بازوی بله باز کنید.</span>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <div class="bg-aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <header class="topbar">
+      <button class="icon-btn back-btn" id="backButton" aria-label="بازگشت" hidden>‹</button>
+      <a class="brand" href="#home" aria-label="صفحه اصلی سوگر">
+        <img src="assets/Logo.png" alt="لوگوی سوگر" class="brand-logo" />
+      </a>
+      <div class="topbar-actions">
+        <button class="icon-btn top-user" data-go="profile" aria-label="حساب کاربری">👤</button>
+        <button class="icon-btn top-cart" data-go="cart" aria-label="سبد خرید">
+          <span class="bag-icon">🛒</span><b id="headerCartCount">۰</b>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- HOME -->
+      <section class="view active" id="view-home" data-view="home">
+        <div class="welcome-line">
+          <span class="eyebrow"><i></i> ساندویچ و برگر سوگر</span>
+          <span class="open-pill"><i></i>سفارش آنلاین</span>
+        </div>
+
+        <section class="hero-card">
+          <div class="hero-frame" aria-hidden="true"></div>
+          <div class="hero-copy">
+            <span class="hero-kicker">GOOD TASTE HAS A NAME: SOUGER</span>
+            <h1>یه گاز تا<br><em>حالِ خوب!</em></h1>
+            <p>برگر واقعی، طعمِ بی‌نظیر</p>
+            <button class="primary-btn" data-go="menu">دیدن منو <span>←</span></button>
+          </div>
+          <div class="hero-image-wrap" aria-hidden="true">
+            <img src="assets/images copy.png" alt="" class="hero-burger" />
+            <span class="hero-sticker">SOUGAR<br /><small>BURGER</small></span>
+          </div>
+          <div class="hero-glow" aria-hidden="true"></div>
+        </section>
+
+        <div class="quick-info">
+          <div class="quick-item"><span class="quick-icon orange">🍔</span><span><b>برگر ذغالی</b><small>گوشت دست‌ساز</small></span></div>
+          <div class="quick-divider"></div>
+          <div class="quick-item"><span class="quick-icon yellow">🐔</span><span><b>زینگر سوخاری</b><small>ترد و خوش‌طعم</small></span></div>
+        </div>
+
+        <section class="cashback-card" aria-label="کیف پول کش‌بک">
+          <div class="cashback-glow" aria-hidden="true"></div>
+          <div class="cashback-top">
+            <span class="cashback-gem">💎</span>
+            <div class="cashback-copy">
+              <b>کیف پول کش‌بک سوگر</b>
+              <small>۵٪ هر خرید برمی‌گردد · آیتم‌های ویژه ۱۰٪</small>
+            </div>
+            <strong class="cashback-amount" id="walletBalance">۰ <small>تومان</small></strong>
+          </div>
+          <div class="cashback-track"><i id="walletBar"></i></div>
+          <p class="cashback-hint" id="walletHint">با هر خرید کش‌بک بگیر</p>
+        </section>
+
+        <section class="combo-banner" data-go="combo" role="button" tabindex="0" aria-label="ساخت کمبو">
+          <span class="combo-banner-icon">🎁</span>
+          <div class="combo-banner-text">
+            <b>کمبو بساز، تخفیف بگیر</b>
+            <small>تا ۱۰٪ تخفیف روی خرید پرفروش</small>
+          </div>
+          <span class="combo-banner-arrow">←</span>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading">
+            <div><span class="section-kicker">SOUGAR PICKS</span><h2>پیشنهاد سوگر</h2></div>
+            <button class="text-link" data-go="menu">مشاهده همه <span>←</span></button>
+          </div>
+          <div class="featured-row" id="featuredProducts"></div>
+        </section>
+
+        <section class="promo-strip">
+          <img src="assets/sugar-illustration.jpg" alt="" />
+          <div class="promo-text"><b>GOOD FOOD</b><span>SAME GOOD MOOD</span></div>
+        </section>
+
+        <section class="address-mini" aria-label="آدرس سوگر">
+          <span class="address-mini-icon">📍</span>
+          <div class="address-mini-text">
+            <b>سوگر کجاست؟</b>
+            <small>شریعتی، بالاتر از متروی قلهک، پلاک ۱۵۲۷</small>
+          </div>
+          <a href="tel:22007112" aria-label="تماس با سوگر">تماس</a>
+        </section>
+      </section>
+
+      <!-- MENU -->
+      <section class="view" id="view-menu" data-view="menu">
+        <div class="page-title-row">
+          <div><span class="section-kicker">SOUGAR MENU</span><h1>منوی سوگر</h1><p>انتخاب کن، گاز بزن، لذت ببر.</p></div>
+          <span class="menu-stamp">FRESH<br />& HOT</span>
+        </div>
+        <label class="search-box">
+          <span>⌕</span><input id="searchInput" type="search" placeholder="اسم غذاتو جست‌وجو کن..." autocomplete="off" />
+          <button id="clearSearch" type="button" aria-label="پاک کردن جست‌وجو" hidden>×</button>
+        </label>
+        <nav class="category-tabs" id="categoryTabs" aria-label="دسته‌بندی منو">
+          <button class="category-tab active" data-category="all">همه</button>
+          <button class="category-tab" data-category="charcoal">برگر</button>
+          <button class="category-tab" data-category="zinger">زینگر</button>
+          <button class="category-tab" data-category="side">پیش‌غذا</button>
+          <button class="category-tab combo-tab" data-go="combo">🎁 کمبو</button>
+        </nav>
+        <div class="menu-results-head"><b id="resultsTitle">همه محصولات</b><span id="resultsCount"></span></div>
+        <div class="product-grid" id="productGrid"></div>
+        <section class="drinks-card">
+          <div class="drinks-title"><span>🥤</span><div><b>نوشیدنی‌ها</b><small>انتخاب‌های منوی سوگر</small></div></div>
+          <div class="drink-chips"><span>کوکا</span><span>اسپریت</span><span>فانتا</span><span>زیرو</span><span>هی‌دی</span><span>لیموناد</span><span>دوغ</span><span>آب</span></div>
+        </section>
+        <p class="price-note">قیمت‌ها به تومان است</p>
+      </section>
+
+      <!-- COMBO -->
+      <section class="view" id="view-combo" data-view="combo">
+        <div class="page-title-row">
+          <div><span class="section-kicker">BUILD YOUR COMBO</span><h1>کمبوی خودت رو بساز</h1><p>هرچی بیشتر، تخفیف بیشتر</p></div>
+          <span class="menu-stamp">COMBO<br>& SAVE</span>
+        </div>
+
+        <div class="combo-tier" id="comboTier" aria-label="پله‌های تخفیف">
+          <div class="tier-step" data-min="4"><b>۴</b><small>۵٪ تخفیف</small></div>
+          <div class="tier-step" data-min="6"><b>۶</b><small>۷٪ تخفیف</small></div>
+          <div class="tier-step" data-min="8"><b>۸</b><small>۱۰٪ تخفیف</small></div>
+        </div>
+
+        <div class="combo-list" id="comboList"></div>
+
+        <div class="combo-summary">
+          <div class="summary-line"><span>تعداد اقلام</span><b id="comboQty">۰</b></div>
+          <div class="summary-line"><span>مبلغ بدون تخفیف</span><b id="comboBase">۰</b></div>
+          <div class="summary-line discount"><span>تخفیف کمبو</span><b id="comboDiscount">۰</b></div>
+          <div class="summary-line total"><span>قابل پرداخت</span><b id="comboTotal">۰</b></div>
+          <button class="primary-btn full-btn" id="comboAddBtn" disabled>افزودن همه به سبد</button>
+          <button class="outline-btn full-btn" id="comboClearBtn">پاک کردن انتخاب‌ها</button>
+        </div>
+      </section>
+
+      <!-- CART -->
+      <section class="view" id="view-cart" data-view="cart">
+        <div class="page-title-row compact-title">
+          <div><span class="section-kicker">YOUR SELECTION</span><h1>سبد خرید</h1><p>سفارش نمایشی برای تست رابط کاربری</p></div>
+          <span class="cart-emoji">🛒</span>
+        </div>
+        <div id="cartContent"></div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="view" id="view-profile" data-view="profile">
+        <div class="page-title-row compact-title">
+          <div><span class="section-kicker">YOUR ACCOUNT</span><h1>حساب کاربری</h1><p>ورود، ثبت آدرس و پیگیری سفارش</p></div>
+          <span class="profile-avatar">👤</span>
+        </div>
+
+        <div class="profile-card">
+          <label>نام و نام خانوادگی
+            <input id="profileName" type="text" placeholder="نام شما" maxlength="60" autocomplete="name" />
+          </label>
+        </div>
+
+        <div class="phone-card">
+          <h2>ورود با شماره موبایل</h2>
+          <p>برای ثبت سفارش، شماره‌ات را وارد کن و کد تأیید بگیر.</p>
+          <label>شماره تماس
+            <input id="phoneInput" type="tel" placeholder="۰۹۱۲..." inputmode="tel" maxlength="15" />
+          </label>
+          <button class="primary-btn full-btn" id="sendCodeBtn" type="button">ارسال کد تأیید</button>
+          <label>کد تأیید
+            <input id="codeInput" type="text" placeholder="۶ رقمی" inputmode="numeric" maxlength="6" />
+          </label>
+          <button class="outline-btn full-btn" id="verifyCodeBtn" type="button">تأیید و ورود</button>
+          <div class="sms-notice" id="smsNotice" hidden></div>
+        </div>
+
+        <div class="address-section">
+          <div class="section-heading">
+            <div><span class="section-kicker">MY ADDRESSES</span><h2>آدرس‌های من</h2></div>
+            <button class="text-link" id="addAddressBtn" type="button">+ افزودن آدرس</button>
+          </div>
+
+          <div id="addressList"></div>
+
+          <div class="address-form" id="addressForm" hidden>
+            <label>عنوان آدرس
+              <input id="addressTitle" type="text" placeholder="خانه، محل کار، ..." maxlength="30" />
+            </label>
+            <label>آدرس کامل
+              <textarea id="addressText" placeholder="خیابان، کوچه، پلاک و واحد" maxlength="200"></textarea>
+            </label>
+            <div class="address-icon-picker" id="addressIconPicker">
+              <button type="button" data-icon="🏠" class="active">🏠</button>
+              <button type="button" data-icon="🏢">🏢</button>
+              <button type="button" data-icon="🚗">🚗</button>
+              <button type="button" data-icon="🛵">🛵</button>
+              <button type="button" data-icon="📍">📍</button>
+              <button type="button" data-icon="🚚">🚚</button>
+            </div>
+            <div class="form-actions">
+              <button class="primary-btn" id="saveAddressBtn" type="button" style="flex:1">ذخیره آدرس</button>
+              <button class="outline-btn" id="cancelAddressBtn" type="button">انصراف</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="view" id="view-about" data-view="about">
+        <div class="about-hero">
+          <img src="assets/Logo.png" alt="سوگر" />
+          <span>GOOD FOOD · SAME GOOD MOOD</span>
+        </div>
+        <div class="about-copy">
+          <span class="section-kicker">درباره سوگر</span>
+          <h1>سوگر؛ یک انتخاب خوش‌مزه</h1>
+          <p>منوی سوگر شامل برگرهای ذغالی، زینگرهای سوخاری و پیش‌غذاست. این وب‌اپلیکیشن نسخه نمایشی منو برای تست در بازوی بله است.</p>
+        </div>
+        <div class="contact-list">
+          <div><span>⌖</span><section><small>آدرس</small><b>شریعتی، بالاتر از متروی قلهک، پلاک ۱۵۲۷</b></section></div>
+          <a href="tel:22007112"><span>☎</span><section><small>تلفن</small><b>۲۲۰۰۷۱۱۲</b></section><i>تماس</i></a>
+          <a href="#profile" data-go="profile"><span>👤</span><section><small>حساب کاربری</small><b>ورود / ثبت آدرس</b></section><i>ورود</i></a>
+        </div>
+        <div class="contact-map">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d404.6341398036975!2d51.43750723709819!3d35.77358020829099!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8e05006d13ac6f%3A0xcacf88b62d4efb6e!2z2LPZiNqv2LEg2KjYsdqv2LE!5e0!3m2!1sen!2s!4v1796558278777!5m2!1sen!2s"
+            loading="lazy" allowfullscreen="" referrerpolicy="strict-origin-when-cross-origin" title="نقشه سوگر"></iframe>
+        </div>
+      </section>
+
+      <!-- CONFIRMATION -->
+      <section class="view" id="view-confirmation" data-view="confirmation">
+        <div class="confirmation-card">
+          <div class="success-mark">✓</div>
+          <span class="section-kicker">DEMO COMPLETE</span>
+          <h1>ثبت آزمایشی انجام شد</h1>
+          <p>این سفارش فقط در همین مرورگر نمایش داده شده و به رستوران ارسال نشده است.</p>
+          <div class="demo-order-number" id="demoOrderNumber">SUGAR-DEMO</div>
+
+          <div class="cashback-receipt">
+            <span class="cashback-receipt-head">💎 کش‌بک این سفارش</span>
+            <b id="demoCashback">۰ تومان</b>
+            <small>به کیف پول اضافه شد · موجودی: <b id="demoWalletBalance">۰</b> تومان</small>
+          </div>
+
+          <button class="primary-btn full-btn" data-go="home">بازگشت به صفحه اصلی</button>
+          <button class="outline-btn full-btn" data-go="menu">ادامه مشاهده منو</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="cart-dock" id="cartDock" hidden>
+      <button class="cart-dock-main" data-go="cart">
+        <span class="dock-count" id="dockCount">۰</span>
+        <span>مشاهده سبد</span>
+        <b id="dockTotal">۰</b>
+        <span class="dock-arrow">←</span>
+      </button>
+    </div>
+
+    <nav class="bottom-nav" aria-label="ناوبری اصلی">
+      <span class="dock-pill" id="dockPill" aria-hidden="true"></span>
+      <button class="nav-item active" data-go="home"><span class="nav-symbol">🧔🏽‍♂️</span><small>خانه</small></button>
+      <button class="nav-item" data-go="menu"><span class="nav-symbol">🫰🏻</span><small>منو</small></button>
+      <button class="nav-item" data-go="combo"><span class="nav-symbol">🎁</span><small>کمبو</small></button>
+      <button class="nav-item" data-go="cart"><span class="nav-symbol nav-cart">💲<b id="navCartCount">۰</b></span><small>سبد</small></button>
+      <button class="nav-item" data-go="about"><span class="nav-symbol">🍔</span><small>سوگر</small></button>
+    </nav>
+  </div>
+
+  <!-- Product details sheet -->
+  <div class="modal-backdrop" id="productModal" hidden>
+    <section class="product-sheet" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+      <button class="sheet-close" data-close-modal aria-label="بستن">×</button>
+      <img id="modalProductImage" src="" alt="" />
+      <div class="sheet-content">
+        <span class="section-kicker">SOUGAR MENU</span>
+        <h2 id="modalProductTitle"></h2>
+        <p id="modalProductDescription"></p>
+        <p class="sheet-cashback" id="modalCashback"></p>
+        <div class="sheet-bottom">
+          <b id="modalProductPrice"></b>
+          <div class="quantity-control">
+            <button id="modalMinus" aria-label="کم کردن">−</button>
+            <span id="modalQuantity">۱</span>
+            <button id="modalPlus" aria-label="زیاد کردن">+</button>
+          </div>
+        </div>
+        <button class="primary-btn full-btn" id="modalAddButton">افزودن به سبد</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script defer src="app.js"></script>
+</body>
+</html>
